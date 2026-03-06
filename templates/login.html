@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Login API</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial;
+background:linear-gradient(135deg,#2563eb,#1e3a8a);
+}
+
+.login-box{
+background:white;
+padding:40px;
+border-radius:10px;
+width:300px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+border:none;
+background:#2563eb;
+color:white;
+font-weight:bold;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#1e40af;
+}
+
+#mensaje{
+color:red;
+text-align:center;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Login</h2>
+
+<input id="usuario" placeholder="Usuario">
+<input id="password" type="password" placeholder="Contraseña">
+
+<button onclick="login()">Entrar</button>
+
+<p id="mensaje"></p>
+
+</div>
+
+<script>
+
+async function login(){
+
+let usuario=document.getElementById("usuario").value
+let password=document.getElementById("password").value
+
+let auth=btoa(usuario+":"+password)
+
+let res=await fetch("/login",{
+
+method:"POST",
+
+headers:{
+"Authorization":"Basic "+auth
+}
+
+})
+
+if(!res.ok){
+
+document.getElementById("mensaje").innerText="Credenciales incorrectas"
+return
+
+}
+
+let data=await res.json()
+
+localStorage.setItem("auth",auth)
+localStorage.setItem("rol",data.rol)
+
+window.location="/dashboard"
+
+}
+
+</script>
+
+</body>
+</html>

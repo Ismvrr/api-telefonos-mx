@@ -3,3 +3,7 @@ venv/
 .env
 *.db
 *.csv
+*.log
+*.sqlite3
+*.pyc
+*.pyo
